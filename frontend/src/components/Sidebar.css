@@ -1,0 +1,29 @@
+aside {
+  width: 220px;
+  min-height: 400px;
+  padding: 20px;
+  background-color: #1e293b;
+  color: white;
+  border-radius: 8px;
+}
+
+aside h3 {
+  margin-top: 0;
+  margin-bottom: 25px;
+}
+
+aside ul {
+  list-style: none;
+  padding: 0;
+}
+
+aside li {
+  padding: 12px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+aside li:hover {
+  background-color: #334155;
+}

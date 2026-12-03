@@ -8,7 +8,7 @@ app.use(cors());
 
 app.get("/", function (req, res) {
   res.json({
-    message: "Welcome to KnowSphere AI!",
+    message: "Welcome to KnowSphere AI",
   });
 });
 
