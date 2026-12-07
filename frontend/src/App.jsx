@@ -1,13 +1,20 @@
 import { useEffect, useState } from "react";
 import "./App.css";
+import { Routes, Route } from "react-router-dom";
+
 import Navbar from "./components/Navbar";
 import Sidebar from "./components/Sidebar";
+import Dashboard from "./pages/Dashboard";
+import Documents from "./pages/Documents";
+import Research from "./pages/Research";
+import ChatHistory from "./pages/ChatHistory";
+import Settings from "./pages/Settings";
 
 function App() {
-  // Store the message received from backend
   const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-  // Get data from backend when the page loads
   useEffect(function () {
     fetch("http://localhost:5000/")
       .then(function (response) {
@@ -15,9 +22,12 @@ function App() {
       })
       .then(function (data) {
         setMessage(data.message);
+        setLoading(false);
       })
       .catch(function (error) {
         console.log("Error:", error);
+        setError("Unable to connect to backend.");
+        setLoading(false);
       });
   }, []);
 
@@ -28,32 +38,22 @@ function App() {
       <div className="main-layout">
         <Sidebar />
 
-        <div className="main-content">
-          <h1>KnowSphere AI</h1>
-          <p>Your Intelligent Document Research Assistant</p>
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <Dashboard message={message} loading={loading} error={error} />
+            }
+          />
 
-          <div className="dashboard">
-            <h2>Welcome to KnowSphere AI</h2>
-            <p>{message}</p>
+          <Route path="/documents" element={<Documents />} />
 
-            <div className="stats">
-              <div className="stat-card">
-                <h3>0</h3>
-                <p>Total Documents</p>
-              </div>
+          <Route path="/research" element={<Research />} />
 
-              <div className="stat-card">
-                <h3>0</h3>
-                <p>Research Chats</p>
-              </div>
+          <Route path="/history" element={<ChatHistory />} />
 
-              <div className="stat-card">
-                <h3>0</h3>
-                <p>Documents Processed</p>
-              </div>
-            </div>
-          </div>
-        </div>
+          <Route path="/settings" element={<Settings />} />
+        </Routes>
       </div>
     </div>
   );

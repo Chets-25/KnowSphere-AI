@@ -1,3 +1,4 @@
+import { NavLink } from "react-router-dom";
 import "./Sidebar.css";
 
 function Sidebar() {
@@ -6,11 +7,25 @@ function Sidebar() {
       <h3>Menu</h3>
 
       <ul>
-        <li>Dashboard</li>
-        <li>Documents</li>
-        <li>AI Research Chat</li>
-        <li>Chat History</li>
-        <li>Settings</li>
+        <li>
+          <NavLink to="/">Dashboard</NavLink>
+        </li>
+
+        <li>
+          <NavLink to="/documents">Documents</NavLink>
+        </li>
+
+        <li>
+          <NavLink to="/research">AI Research Chat</NavLink>
+        </li>
+
+        <li>
+          <NavLink to="/history">Chat History</NavLink>
+        </li>
+
+        <li>
+          <NavLink to="/settings">Settings</NavLink>
+        </li>
       </ul>
     </aside>
   );
