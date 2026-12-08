@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import axios from "axios";
 import "./App.css";
 import { Routes, Route } from "react-router-dom";
 
@@ -16,12 +17,10 @@ function App() {
   const [error, setError] = useState("");
 
   useEffect(function () {
-    fetch("http://localhost:5000/")
+    axios
+      .get("http://localhost:5000/api/")
       .then(function (response) {
-        return response.json();
-      })
-      .then(function (data) {
-        setMessage(data.message);
+        setMessage(response.data.message);
         setLoading(false);
       })
       .catch(function (error) {
