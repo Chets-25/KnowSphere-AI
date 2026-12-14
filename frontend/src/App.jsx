@@ -10,6 +10,7 @@ import Documents from "./pages/Documents";
 import Research from "./pages/Research";
 import ChatHistory from "./pages/ChatHistory";
 import Settings from "./pages/Settings";
+import Register from "./pages/Register";
 
 function App() {
   const [message, setMessage] = useState("");
@@ -38,6 +39,8 @@ function App() {
         <Sidebar />
 
         <Routes>
+          <Route path="/register" element={<Register />} />
+
           <Route
             path="/"
             element={

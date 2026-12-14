@@ -5,6 +5,7 @@ const cors = require("cors");
 
 const connectDB = require("./config/db");
 const apiRoutes = require("./routes/apiRoutes");
+const authRoutes = require("./routes/authRoutes");
 
 const app = express();
 
@@ -14,6 +15,7 @@ app.use(express.json());
 
 // Connect API routes
 app.use("/api", apiRoutes);
+app.use("/api/auth", authRoutes);
 
 // Start server after database connection
 const startServer = async () => {
