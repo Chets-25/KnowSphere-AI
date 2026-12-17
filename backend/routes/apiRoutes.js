@@ -3,6 +3,7 @@ const express = require("express");
 const router = express.Router();
 
 const Document = require("../models/Document");
+const authMiddleware = require("../middleware/authMiddleware");
 
 // Welcome API
 router.get("/", function (req, res) {
@@ -12,7 +13,7 @@ router.get("/", function (req, res) {
 });
 
 // Save Document API
-router.post("/documents", async function (req, res) {
+router.post("/documents", authMiddleware, async function (req, res) {
   try {
     const newDocument = new Document({
       fileName: req.body.fileName,
@@ -34,7 +35,7 @@ router.post("/documents", async function (req, res) {
 });
 
 // Get All Documents API
-router.get("/documents", async function (req, res) {
+router.get("/documents", authMiddleware, async function (req, res) {
   try {
     const documents = await Document.find();
 
@@ -51,7 +52,7 @@ router.get("/documents", async function (req, res) {
 });
 
 // Delete Document API
-router.delete("/documents/:id", async function (req, res) {
+router.delete("/documents/:id", authMiddleware, async function (req, res) {
   try {
     const deletedDocument = await Document.findByIdAndDelete(req.params.id);
 
@@ -73,7 +74,7 @@ router.delete("/documents/:id", async function (req, res) {
 });
 
 // Update Document API
-router.put("/documents/:id", async function (req, res) {
+router.put("/documents/:id", authMiddleware, async function (req, res) {
   try {
     const updatedDocument = await Document.findByIdAndUpdate(
       req.params.id,

@@ -11,6 +11,8 @@ import Research from "./pages/Research";
 import ChatHistory from "./pages/ChatHistory";
 import Settings from "./pages/Settings";
 import Register from "./pages/Register";
+import Login from "./pages/Login";
+import ProtectedRoute from "./components/ProtectedRoute";
 
 function App() {
   const [message, setMessage] = useState("");
@@ -41,20 +43,52 @@ function App() {
         <Routes>
           <Route path="/register" element={<Register />} />
 
+          <Route path="/login" element={<Login />} />
+
           <Route
             path="/"
             element={
-              <Dashboard message={message} loading={loading} error={error} />
+              <ProtectedRoute>
+                <Dashboard message={message} loading={loading} error={error} />
+              </ProtectedRoute>
             }
           />
 
-          <Route path="/documents" element={<Documents />} />
+          <Route
+            path="/documents"
+            element={
+              <ProtectedRoute>
+                <Documents />
+              </ProtectedRoute>
+            }
+          />
 
-          <Route path="/research" element={<Research />} />
+          <Route
+            path="/research"
+            element={
+              <ProtectedRoute>
+                <Research />
+              </ProtectedRoute>
+            }
+          />
 
-          <Route path="/history" element={<ChatHistory />} />
+          <Route
+            path="/history"
+            element={
+              <ProtectedRoute>
+                <ChatHistory />
+              </ProtectedRoute>
+            }
+          />
 
-          <Route path="/settings" element={<Settings />} />
+          <Route
+            path="/settings"
+            element={
+              <ProtectedRoute>
+                <Settings />
+              </ProtectedRoute>
+            }
+          />
         </Routes>
       </div>
     </div>
